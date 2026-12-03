@@ -2225,7 +2225,7 @@ class NotesCard(Card):
         self.da = self.area(self._draw)
         self.da.set_vexpand(True)
         self.body.append(self.da)
-        self.l_focus = label("", "n-down")
+        self.l_focus = label("", "n-down", ellipsize=True)  # the idle line is wider than the column: unclipped it widened the card
         self.body.append(self.l_focus)
         g = Gtk.GestureClick()
         g.connect("released", lambda _g, _n, x, y: self._click(y))
@@ -2304,9 +2304,9 @@ class UpdatesCard(Card):
         top.append(self.big)
         top.append(self.state)
         self.body.append(top)
-        self.l_src = label("", "n-up")
+        self.l_src = label("", "n-up", ellipsize=True)
         self.body.append(self.l_src)
-        self.l_up = label("", "n-down")
+        self.l_up = label("", "n-down", ellipsize=True)
         self.body.append(self.l_up)
         clickable(self, lambda: subprocess.Popen(UPDATE_CMD, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True))
         self.update()
@@ -2592,7 +2592,7 @@ class App:
                      ("watching", WatchCard, "R", 0, RW, 214, {"link": self.link})]
         if DEMO or os.environ.get("GITS_KUMA") or shutil.which("laptop-backup"):
             plan.append(("backups", BackupsCard, "R", 0, RW, 96, {}))
-        plan += [("updates", UpdatesCard, "R", 0, RW, 110, {}),
+        plan += [("updates", UpdatesCard, "R", 0, RW, 122, {}),
                  ("bluetooth", BluetoothCard, "R", 0, RW, 120, {})]
         if has_gpu:
             plan.append(("gpu", GpuCard, "R", 0, RW, 132, {}))
