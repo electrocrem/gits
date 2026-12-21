@@ -1089,7 +1089,7 @@ class NetCard(Card):
                                        self.l_meta.set_text("SECTION9 · 87% · 10.9.0.5"), False)[-1])
                 return
             try:
-                out = subprocess.run(["nmcli", "-t", "-f", "ACTIVE,SSID,SIGNAL", "dev", "wifi"],
+                out = subprocess.run(["nmcli", "-t", "-f", "ACTIVE,SSID,SIGNAL", "dev", "wifi", "list", "--rescan", "no"],
                                      capture_output=True, text=True, timeout=4).stdout
                 wifi = next((ln.split(":") for ln in out.splitlines() if ln.startswith("yes:")), None)
                 ip = ""
