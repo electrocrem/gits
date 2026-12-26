@@ -4,7 +4,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Shell syntax
         run: |
           for f in install.sh uninstall.sh tools/roundtrip.sh tools/screenshots.sh $(git ls-files 'home/*.sh'); do bash -n "$f" || exit 1; done
@@ -13,7 +13,7 @@ jobs:
         run: python3 -m py_compile tools/*.py $(git ls-files 'home/*.py')
       - name: Lua syntax
         run: |
-          sudo apt-get install -y lua5.4 >/dev/null
+          for i in 1 2 3 4; do sudo apt-get -o Acquire::Retries=3 install -y lua5.4 >/dev/null && break; sleep 20; sudo apt-get update >/dev/null || true; done   # the runner sometimes has no DNS for a minute
           for f in $(git ls-files 'home/*.lua' | grep -v ' '); do luac5.4 -p "$f" || exit 1; done
       - name: No absolute home paths or secrets
         run: |
