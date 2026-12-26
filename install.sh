@@ -320,6 +320,9 @@ if ((SYSTEM)); then
     if [[ -d /sys/class/power_supply/BAT0 || -d /sys/class/power_supply/BAT1 ]]; then
         run sudo "$HOME/.local/share/gits-power/setup.sh"   # upowerd always on, clean poweroff at 8 % battery
     fi
+    if [[ -e /usr/lib/systemd/system/nvidia-suspend.service ]]; then
+        run sudo "$HOME/.local/share/gits-power/nvidia-sleep.sh"   # without these units an NVIDIA machine never wakes from sleep
+    fi
 fi
 if ((FIXGRUB)); then
     run sudo "$HOME/.local/share/gits-boot/fix-grub-savedefault.sh"

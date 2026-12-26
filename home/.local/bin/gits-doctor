@@ -254,6 +254,12 @@ for b in /sys/class/power_supply/BAT*; do
     fi
     break
 done
+if [[ -e /usr/lib/systemd/system/nvidia-suspend.service && -r /proc/driver/nvidia/params ]] \
+   && ! grep -q '^PreserveVideoMemoryAllocations: 0' /proc/driver/nvidia/params; then
+    ns=$(systemctl is-enabled nvidia-suspend.service nvidia-resume.service 2>/dev/null | sort -u | paste -sd/)
+    [[ $ns == enabled ]] && ok "NVIDIA sleep units enabled (VRAM saved across suspend)" \
+        || warn "nvidia-suspend/resume are $ns: suspend never wakes, the power button cold-boots (sudo ~/.local/share/gits-power/nvidia-sleep.sh)"
+fi
 if command -v snapper >/dev/null; then
     tl=$(systemctl is-enabled snapper-timeline.timer 2>/dev/null)
     [[ $tl == enabled ]] && ok "snapper timeline snapshots enabled" || warn "snapper timeline is $tl (sudo ~/.local/share/gits-snap/setup.sh)"
