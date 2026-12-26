@@ -16,7 +16,8 @@ for d in /sys/bus/pci/devices/*; do
         dinfo=$(nvidia-smi --query-gpu=name,temperature.gpu,utilization.gpu,power.draw,memory.used,memory.total \
                 --format=csv,noheader,nounits 2>/dev/null)
         IFS=',' read -r dname dtemp dutil dpow dmu dmt <<<"$dinfo"
-        dtemp=${dtemp// /}
+        dtemp=${dtemp// /}; dtemp=${dtemp%%.*}        # driver 620+ prints 43.51; bash (( )) only takes integers
+        [[ $dtemp =~ ^[0-9]+$ ]] || dtemp=""           # [N/A] / [Unknown Error]: fall back to the iGPU
     fi
     break
 done
