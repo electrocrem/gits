@@ -2724,7 +2724,7 @@ class MixerPopup(Popup):
             except ValueError:
                 return []
         default = sh(["pactl", "get-default-sink"])
-        sinks = [(x["name"], x.get("description", x["name"]), x["name"] == default) for x in jl("list", "sinks")]
+        sinks = [(x["name"], x.get("properties", {}).get("node.nick") or x.get("description", x["name"]), x["name"] == default) for x in jl("list", "sinks")]
         grouped = {}
         for st in jl("list", "sink-inputs"):
             pr = st.get("properties", {})
@@ -2738,7 +2738,7 @@ class MixerPopup(Popup):
 
     def _short(self, desc):
         d = desc.upper()
-        return "BLUETOOTH" if "BLUE" in d or "WH-" in d else ("SPEAKERS" if "ANALOG" in d or "SPEAKER" in d or "HD AUDIO" in d else d[:14])
+        return "BLUETOOTH" if "BLUE" in d or "WH-" in d else d[:16]
 
     def _show(self, d):
         self.quiet = True
